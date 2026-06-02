@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đại Chiến Hành Lang - Chọn Skin</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #d32f2f;
+            text-transform: uppercase;
+            text-shadow: 2px 2px #ffc107;
+            font-size: 36px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .character-card {
+            background: #e3f2fd;
+            border: 3px solid transparent;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .character-card.selected {
+            border-color: #4caf50;
+            background: #c8e6c9;
+            transform: scale(1.05);
+        }
+        .avatar-placeholder {
+            font-size: 50px;
+            margin-bottom: 10px;
+            /* Chỗ này sau này sẽ thay bằng thẻ <img> */
+        }
+        .char-name {
+            font-weight: bold;
+            color: #333;
+        }
+        .char-gender {
+            font-size: 12px;
+            color: #666;
+        }
+        #start-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            background-color: #ff5722;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+        #start-btn:hover {
+            background-color: #e64a19;
+        }
+        #start-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Đại Chiến Hành Lang</h1>
+        <p>Hãy chọn "Chiến thần" của bạn để vượt qua cô Uyên!</p>
+        
+        <div class="character-grid" id="character-grid">
+            </div>
+
+        <button id="start-btn" disabled>CHỌN NHÂN VẬT ĐỂ BẮT ĐẦU</button>
+    </div>
+
+    <script>
+        // Danh sách các "chiến thần"
+        const characters = [
+            { name: "Bồn Lằn", gender: "Nam", icon: "👦🏻" },
+            { name: "Khôn Lòi", gender: "Nam", icon: "👱🏼‍♂️" },
+            { name: "Tồn Lòn", gender: "Nam", icon: "🧑🏽‍🦱" },
+            { name: "Lôn Lình", gender: "Nữ", icon: "👧🏻" },
+            { name: "Hộn Lành", gender: "Nữ", icon: "👩🏼" },
+            { name: "Thôn Lừ", gender: "Nữ", icon: "👩🏻‍🦰" },
+            { name: "Ngôn Lằn", gender: "Nữ", icon: "👱🏼‍♀️" },
+            { name: "Nhôn Lì", gender: "Nữ", icon: "👩🏽‍🦱" },
+            { name: "Acid", gender: "Nữ", icon: "👩🏻‍🎤" }
+        ];
+
+        const grid = document.getElementById('character-grid');
+        const startBtn = document.getElementById('start-btn');
+        let selectedCharacter = null;
+
+        // Tạo giao diện nhân vật
+        characters.forEach((char, index) => {
+            const card = document.createElement('div');
+            card.className = 'character-card';
+            card.innerHTML = `
+                <div class="avatar-placeholder">${char.icon}</div>
+                <div class="char-name">${char.name}</div>
+                <div class="char-gender">${char.gender}</div>
+            `;
+            
+            // Xử lý sự kiện click chọn nhân vật
+            card.addEventListener('click', () => {
+                // Xóa viền xanh ở nhân vật cũ
+                document.querySelectorAll('.character-card').forEach(c => c.classList.remove('selected'));
+                
+                // Thêm viền xanh cho nhân vật được click
+                card.classList.add('selected');
+                selectedCharacter = char.name;
+                
+                // Bật nút Bắt đầu
+                startBtn.disabled = false;
+                startBtn.textContent = `VÀO GAME CÙNG ${char.name.toUpperCase()}`;
+            });
+
+            grid.appendChild(card);
+        });
+
+        // Xử lý khi bấm nút Bắt đầu
+        startBtn.addEventListener('click', () => {
+            alert(`Cảnh báo: Bạn đã chọn ${selectedCharacter}. Nhóm của Yến, Mai Hân, Bảo, Vương đang chờ ở hành lang. Cô Uyên đã cầm sẵn thước mét! Chuẩn bị chạy!!!`);
+            // Sau này code phần Game chính (nhảy né, ném máy bay) sẽ được nối vào đây
+        });
+    </script>
+</body>
+</html>
